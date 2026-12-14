@@ -43,21 +43,31 @@
 
 <main>
 
-<section class="hero hero-top" style="background-image: url('images/hero.jpg');">
+<section class="home-intro">
   <div class="wrap">
     <h1>Abrimos oportunidades para el aprendizaje en la cuenca del Lago General Carrera</h1>
     <p class="hero-place">Patagonia chilena</p>
   </div>
 </section>
 
+<section class="carousel" aria-label="Fotos">
+  <div class="carousel-frame">
+    <img class="slide on" src="images/carrusel/foto-1.jpg" alt="Libros al aire libre junto al río" width="2400" height="1068">
+    <img class="slide" data-src="images/carrusel/foto-2.jpg" alt="Libros infantiles sobre una mesa" width="2400" height="1068">
+    <img class="slide" data-src="images/carrusel/foto-3.jpg" alt="Frutillas recién cosechadas en las manos de un niño" width="2400" height="1068">
+    <img class="slide" data-src="images/carrusel/foto-4.jpg" alt="Niños dibujando con lápices de colores" width="2400" height="1068">
+    <div class="hero-dots"><button type="button" aria-label="Foto 1" class="on"></button><button type="button" aria-label="Foto 2"></button><button type="button" aria-label="Foto 3"></button><button type="button" aria-label="Foto 4"></button></div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
     <h2>Descubre Cuenca Viva</h2>
-    <div class="blocks">
-      <a class="block block-plum" href="nosotros.html"><span>Nosotros</span><span class="block-arrow" aria-hidden="true">&rarr;</span></a>
-      <a class="block block-orange" href="programas.html"><span>Programas</span><span class="block-arrow" aria-hidden="true">&rarr;</span></a>
-      <a class="block block-teal" href="casa-escuela.html"><span>Casa Escuela</span><span class="block-arrow" aria-hidden="true">&rarr;</span></a>
-      <a class="block block-coral" href="noticias.html"><span>Noticias</span><span class="block-arrow" aria-hidden="true">&rarr;</span></a>
+    <div class="img-blocks">
+      <a class="img-block" href="nosotros.html"><img src="images/botones/nosotros.png" alt="Nosotros" width="514" height="287"></a>
+      <a class="img-block" href="programas.html"><img src="images/botones/programas.png" alt="Programas" width="514" height="287"></a>
+      <a class="img-block" href="casa-escuela.html"><img src="images/botones/casa-escuela.png" alt="Casa Escuela" width="514" height="287"></a>
+      <a class="img-block" href="noticias.html"><img src="images/botones/noticias.png" alt="Noticias" width="514" height="287"></a>
     </div>
   </div>
 </section>
@@ -147,6 +157,26 @@
   row.addEventListener("scroll", upd, { passive: true });
   window.addEventListener("resize", upd);
   upd();
+})();
+</script>
+<script>
+(function () {
+  var box = document.querySelector(".carousel-frame");
+  if (!box) return;
+  var slides = box.querySelectorAll(".slide"), dots = document.querySelectorAll(".hero-dots button");
+  var i = 0, timer = null;
+  window.addEventListener("load", function () { slides.forEach(function (s) { var src = s.getAttribute("data-src"); if (src) s.src = src; }); });
+  function show(n) {
+    slides[i].classList.remove("on"); if (dots[i]) dots[i].classList.remove("on");
+    i = (n + slides.length) % slides.length;
+    slides[i].classList.add("on"); if (dots[i]) dots[i].classList.add("on");
+  }
+  function start() { if (!timer) timer = setInterval(function () { show(i + 1); }, 5500); }
+  function stop() { clearInterval(timer); timer = null; }
+  dots.forEach(function (d, n) { d.addEventListener("click", function () { stop(); show(n); start(); }); });
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
+  start();
 })();
 </script>
 </body>
