@@ -260,6 +260,7 @@ img { max-width: 100%; display: block; }
 
 .carousel-text .hero-place { margin: 0; }
 
+
 .carousel { padding: 0; }
 .carousel-frame {
   position: relative;
@@ -914,9 +915,6 @@ button.btn { font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointe
   .donate-cols { grid-template-columns: 1fr; }
   .block { min-height: 140px; }
   .img-blocks { gap: 12px; }
-  .carousel-frame { aspect-ratio: 4 / 5; }
-  .carousel-text { padding-top: 26px; }
-  .carousel-frame::after { background: linear-gradient(to bottom, rgba(12, 22, 30, 0.72) 0%, rgba(12, 22, 30, 0.4) 45%, rgba(12, 22, 30, 0) 70%); }
   .dims { grid-template-columns: 1fr; }
 }
 
@@ -949,4 +947,24 @@ button.btn { font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointe
   .gallery { grid-template-columns: 1fr 1fr; }
   .feature-block { padding: 22px; }
   .panel { padding: 22px; }
+}
+
+/* Computer and tablet: carousel in line with the page width, shorter */
+@media (min-width: 641px) {
+  .carousel { padding: 28px 20px 0; }
+  .carousel-frame {
+    max-width: calc(var(--max) - 40px);
+    margin: 0 auto;
+    aspect-ratio: 2400 / 900;
+    border-radius: var(--radius);
+  }
+  .carousel-text { padding: 36px 40px 0; }
+  .carousel-text h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); max-width: 860px; }
+}
+
+/* Phone: taller carousel so the title fits over the photo */
+@media (max-width: 640px) {
+  .carousel-frame { aspect-ratio: 4 / 5; }
+  .carousel-text { padding-top: 26px; }
+  .carousel-frame::after { background: linear-gradient(to bottom, rgba(12, 22, 30, 0.72) 0%, rgba(12, 22, 30, 0.4) 45%, rgba(12, 22, 30, 0) 70%); }
 }
