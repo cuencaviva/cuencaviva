@@ -949,17 +949,29 @@ button.btn { font: inherit; font-weight: 600; font-size: 0.95rem; cursor: pointe
   .panel { padding: 22px; }
 }
 
-/* Computer and tablet: carousel in line with the page width, shorter */
+/* Computer and tablet: full-width carousel, title lined up with the logo */
+:root { --edge: max(20px, calc((100vw - var(--max) + 40px) / 4)); }
+
 @media (min-width: 641px) {
-  .carousel { padding: 28px 20px 0; }
+  .carousel { padding: 0; }
   .carousel-frame {
-    max-width: calc(var(--max) - 40px);
-    margin: 0 auto;
-    aspect-ratio: 2400 / 900;
-    border-radius: var(--radius);
+    aspect-ratio: auto;
+    height: clamp(380px, 42vw, 640px);
   }
-  .carousel-text { padding: 36px 40px 0; }
-  .carousel-text h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); max-width: 860px; }
+  .carousel-text { max-width: none; padding: 48px var(--edge) 0; }
+  .carousel-text h1 { font-size: clamp(1.6rem, 3vw, 2.6rem); max-width: 900px; }
+}
+
+/* Wide screens: header spans the full width, menu centred */
+@media (min-width: 1081px) {
+  .site-header .header-row {
+    max-width: none;
+    grid-template-columns: 1fr auto 1fr;
+    padding-left: var(--edge);
+    padding-right: var(--edge);
+  }
+  .header-row .logo { justify-self: start; }
+  .header-row .header-actions { justify-self: end; }
 }
 
 /* Phone: taller carousel so the title fits over the photo */
